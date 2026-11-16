@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#252525"
+    android:layoutDirection="rtl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ============================== -->
+        <!-- כרטיסייה 1: גרף פירוט הוצאות   -->
+        <!-- ============================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="פירוט הוצאות"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- אזור הגרף -->
+            <!-- הגדרתי ltr כדי שציר ה-Y (המספרים) יהיה משמאל כמו בתמונה -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal">
+
+                <!-- ציר ה-Y (המספרים משמאל) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:orientation="vertical"
+                    android:weightSum="4">
+                    <TextView android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:text="80,000" android:textColor="#AAAAAA" android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:text="60,000" android:textColor="#AAAAAA" android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:text="40,000" android:textColor="#AAAAAA" android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:text="20,000" android:textColor="#AAAAAA" android:textSize="10sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#AAAAAA" android:textSize="10sp" />
+                </LinearLayout>
+
+                <!-- עמודות הגרף -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layoutDirection="rtl"
+                    android:orientation="horizontal"
+                    android:weightSum="4">
+
+                    <!-- עמודה 1: חריגות (כתומה) -->
+                    <!-- כרגע העמודות מאוד נמוכות כדי לייצג "0", אם תרצה שהן יבלטו שנה את ה-weight של הרווח והעמודה -->
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical" android:weightSum="10">
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="9.8" /> <!-- רווח ריק מלמעלה -->
+                        <View android:layout_width="32dp" android:layout_height="0dp" android:layout_weight="0.2" android:background="#F27D16" /> <!-- העמודה עצמה -->
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="חריגות" android:textColor="#AAAAAA" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- עמודה 2: קבלני משנה -->
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical" android:weightSum="10">
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="9.8" />
+                        <View android:layout_width="32dp" android:layout_height="0dp" android:layout_weight="0.2" android:background="#CCCCCC" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="קבלנים" android:textColor="#AAAAAA" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- עמודה 3: עובדים -->
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical" android:weightSum="10">
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="9.8" />
+                        <View android:layout_width="32dp" android:layout_height="0dp" android:layout_weight="0.2" android:background="#CCCCCC" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="עובדים" android:textColor="#AAAAAA" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- עמודה 4: חומרי בנייה -->
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_horizontal" android:orientation="vertical" android:weightSum="10">
+                        <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="9.8" />
+                        <View android:layout_width="32dp" android:layout_height="0dp" android:layout_weight="0.2" android:background="#CCCCCC" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="חומרים" android:textColor="#AAAAAA" android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ============================== -->
+        <!-- כרטיסייה 2: רשימת הוצאות       -->
+        <!-- ============================== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_dark"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:text="פירוט הוצאות"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- רקע אפור לרשימה הפנימית -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#D6D6D6"
+                android:orientation="vertical">
+
+                <!-- פריט 1: חומרי בנייה -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="חומרי בנייה" android:textColor="#000000" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="הוצאות ציוד וחומרים" android:textColor="#555555" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="0 ₪"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- קו מפריד -->
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#B3B3B3" />
+
+                <!-- פריט 2: עובדים -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="עובדים" android:textColor="#000000" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="צוות עובדי שטח" android:textColor="#555555" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="0 ₪"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+                <!-- קו מפריד -->
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#B3B3B3" />
+
+                <!-- פריט 3: קבלני משנה -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="קבלני משנה" android:textColor="#000000" android:textSize="16sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="קבלני משנה וגורמים חיצוניים" android:textColor="#555555" android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="0 ₪"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <!-- פריט 4 (חריגות) מופרד וכתום למטה -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_orange_rounded"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="חריגות"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="0 ₪"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
