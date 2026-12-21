@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- רשימת הפרויקטים של המשתמש -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textEmpty"
+        style="@style/SecondaryText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="עדיין אין לך פרויקטים.\nצור פרויקט חדש או הצטרף לפרויקט קיים בעזרת הקוד שקיבלת מהקבלן."
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerProjects"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/buttonNewProject"
+            style="@style/OrangeButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="פרויקט חדש" />
+
+        <Button
+            android:id="@+id/buttonJoinProject"
+            style="@style/BlueButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="הצטרפות לפרויקט" />
+    </LinearLayout>
+</LinearLayout>
