@@ -1,9 +1,43 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.THEPROJECT" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+    <!-- ערכת נושא כהה אחת לכל המסכים, עם סרגל עליון כחול -->
+    <style name="Theme.THEPROJECT" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/primary_blue</item>
+        <item name="colorPrimaryDark">@color/primary_blue</item>
+        <item name="colorAccent">@color/accent_orange</item>
+        <item name="android:windowBackground">@color/bg_screen</item>
     </style>
 
-    <style name="Theme.THEPROJECT" parent="Base.Theme.THEPROJECT" />
+    <!-- כרטיס: מלבן אפור עם פינות מעוגלות -->
+    <style name="Card">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="TitleText">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SecondaryText">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- כפתור כתום -->
+    <style name="OrangeButton">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:backgroundTint">@color/accent_orange</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- כפתור כחול -->
+    <style name="BlueButton" parent="OrangeButton">
+        <item name="android:backgroundTint">@color/primary_blue</item>
+    </style>
 </resources>
