@@ -1,0 +1,58 @@
+// [AI] נכתב בעזרת כלי בינה מלאכותית (Claude) - יש לסמן זאת בתיק הפרויקט כנדרש.
+// חוקי האבטחה של Firestore. מדביקים בקונסולה: Firestore Database ← Rules ← Publish.
+// העיקרון: רק משתמש מחובר ניגש לנתונים, ורק חברי הצוות של פרויקט רואים ומשנים את התוכן שלו.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // חבר צוות = המזהה שלו נמצא ברשימת memberIds של הפרויקט
+    function isMember(projectId) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/projects/$(projectId)).data.memberIds;
+    }
+
+    // כמו isMember, אבל לפי המצב אחרי הכתיבה - כדי שיצירת פרויקט + השלבים שלו בכתיבה אחת תעבור
+    function isMemberAfter(projectId) {
+      return signedIn() &&
+        request.auth.uid in getAfter(/databases/$(database)/documents/projects/$(projectId)).data.memberIds;
+    }
+
+    // פרופילים: כל משתמש מחובר יכול לקרוא (כדי לראות את אנשי הצוות), וכל אחד משנה רק את שלו
+    match /users/{userId} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /projects/{projectId} {
+      // קריאה לכל משתמש מחובר - נדרש כדי למצוא פרויקט לפי קוד ההצטרפות
+      allow read: if signedIn();
+
+      // יצירה: רק בשם עצמך, ואתה חלק מהצוות
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.auth.uid in request.resource.data.memberIds;
+
+      // עדכון: חבר צוות, או מישהו שמצטרף - מותר לו רק להוסיף את עצמו ל-memberIds
+      allow update: if isMember(projectId) || (
+        signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds'])
+        && request.resource.data.memberIds.hasAll(resource.data.memberIds)
+        && request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1
+        && request.auth.uid in request.resource.data.memberIds
+      );
+
+      // מחיקת פרויקט - רק הקבלן שפתח אותו
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      // כל תתי-האוספים (שלבים, משימות, הוצאות, הודעות, תמונות, מסמכים) - רק לחברי הצוות
+      match /{collection}/{docId} {
+        allow read: if isMember(projectId);
+        allow write: if isMemberAfter(projectId);
+      }
+    }
+  }
+}
